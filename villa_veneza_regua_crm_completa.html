@@ -1,0 +1,427 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.w { padding: 1.5rem 1rem; max-width: 820px; margin: 0 auto; }
+.pg-meta { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 4px; }
+.pg-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.pg-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.nb { font-size: 12px; font-weight: 500; padding: 7px 15px; border-radius: 20px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); transition: all .2s; letter-spacing: .02em; font-family: var(--font-sans); }
+.nb.on { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+.tab { display: none; }
+.tab.on { display: block; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+.kl { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 5px; }
+.kv { font-size: 19px; font-weight: 500; color: var(--color-text-primary); }
+.kd { font-size: 11px; margin-top: 3px; }
+.grn { color: #3B6D11; } .red { color: #A32D2D; } .amb { color: #854F0B; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.25rem 0; }
+.flow-label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 1rem; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 0; margin-bottom: 0; position: relative; }
+.step-line { display: flex; flex-direction: column; align-items: center; }
+.step-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; z-index: 1; }
+.step-connector { width: 1px; background: var(--color-border-tertiary); flex: 1; min-height: 16px; }
+.step-body { padding: 0 0 1.25rem 0; padding-top: 4px; }
+.step-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.step-time { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); }
+.step-channel { font-size: 10px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.ch-email { background: #E6F1FB; color: #0C447C; }
+.ch-wpp { background: #EAF3DE; color: #27500A; }
+.step-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.step-trigger { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 10px; font-style: italic; }
+.msg-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 11px 14px; margin-bottom: 8px; }
+.msg-label { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 6px; }
+.msg-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.65; }
+.msg-text em { color: var(--color-text-secondary); font-style: italic; font-size: 12px; }
+.cond-box { border-left: 2px solid var(--color-border-warning); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; background: var(--color-background-warning); padding: 10px 13px; font-size: 12px; color: var(--color-text-warning); margin-bottom: 8px; line-height: 1.6; }
+.ok-box { border-left: 2px solid var(--color-border-success); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; background: var(--color-background-success); padding: 10px 13px; font-size: 12px; color: var(--color-text-success); margin-bottom: 8px; line-height: 1.6; }
+.info-box { border-left: 2px solid var(--color-border-info); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; background: var(--color-background-info); padding: 10px 13px; font-size: 12px; color: var(--color-text-info); margin-bottom: 8px; line-height: 1.6; }
+.alert-box { border-left: 2px solid var(--color-border-danger); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; background: var(--color-background-danger); padding: 10px 13px; font-size: 12px; color: var(--color-text-danger); margin-bottom: 8px; line-height: 1.6; }
+.sd1 { background: #EAF3DE; color: #3B6D11; }
+.sd2 { background: #E1F5EE; color: #0F6E56; }
+.sd3 { background: #EEEDFE; color: #3C3489; }
+.sd4 { background: #FAEEDA; color: #633806; }
+.sd5 { background: #FCEBEB; color: #791F1F; }
+.metrics-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.mc-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+.row-i { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+.row-i:last-child { border-bottom: none; }
+.rk { color: var(--color-text-secondary); }
+.rv { font-weight: 500; color: var(--color-text-primary); }
+.badge { display: inline-block; font-size: 10px; padding: 2px 9px; border-radius: 10px; vertical-align: middle; }
+.b-grn { background: #EAF3DE; color: #3B6D11; }
+.b-red { background: #FCEBEB; color: #A32D2D; }
+.b-amb { background: #FAEEDA; color: #854F0B; }
+.b-blu { background: #E6F1FB; color: #0C447C; }
+.action-btn { width: 100%; text-align: left; padding: 11px 16px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); font-size: 13px; color: var(--color-text-primary); cursor: pointer; margin-bottom: 8px; font-family: var(--font-sans); display: flex; justify-content: space-between; align-items: center; transition: border-color .15s; }
+.action-btn:hover { border-color: var(--color-border-primary); }
+</style>
+
+<div class="w">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden">Régua completa de CRM Villa Veneza — 4 fluxos com triggers, timing e copy para Edrone e Martz</h2>
+
+<div class="pg-meta">Especialista de CRM Operacional · Villa Veneza</div>
+<div class="pg-title">Régua completa de CRM</div>
+<div class="pg-sub">4 fluxos · Edrone (email) + Martz (WhatsApp) · copy pronto para implementar</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kl">Receita cancelada/mês</div><div class="kv">~R$ 23,5k</div><div class="kd red">meta: recuperar 30%</div></div>
+  <div class="kpi"><div class="kl">Taxa de recompra atual</div><div class="kv">28%</div><div class="kd amb">meta: 35%+ em 90d</div></div>
+  <div class="kpi"><div class="kl">Base de clientes</div><div class="kv">3.000</div><div class="kd amb">potencial inativo</div></div>
+  <div class="kpi"><div class="kl">Potencial de recuperação</div><div class="kv">+R$ 25k/mês</div><div class="kd grn">sem novo investimento</div></div>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="showTab('pos')">Pós-compra</button>
+  <button class="nb" onclick="showTab('cart')">Carrinho abandonado</button>
+  <button class="nb" onclick="showTab('boleto')">Recuperação de boleto</button>
+  <button class="nb" onclick="showTab('inativo')">Reativação de inativos</button>
+  <button class="nb" onclick="showTab('metricas')">Métricas</button>
+</div>
+
+<div id="tab-pos" class="tab on">
+  <div class="flow-label">Fluxo 01 — Pós-compra · objetivo: experiência + próxima compra</div>
+  <div class="ok-box">Trigger de entrada: pedido confirmado (status "pago" na Shoppub). Condição de saída: cliente realiza nova compra → sai do fluxo automaticamente no Edrone.</div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd1">T+0</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">Imediato após pagamento</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Confirmação com personalidade</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Pedido confirmado — já estamos separando pra você</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo do email</div>
+        <div class="msg-text">Oi, [nome]! Seu pedido chegou aqui e a gente já está cuidando dele com carinho.<br><br>
+        <em>[Bloco dinâmico: resumo do pedido — produto, valor, prazo estimado]</em><br><br>
+        Enquanto você espera, já fica de olho: a gente avisa por aqui quando sair para entrega. Qualquer dúvida, é só responder esse email ou chamar no WhatsApp.<br><br>
+        Com carinho,<br>Villa Veneza</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd1">T+1d</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">1 dia após compra</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Confirmação humanizada + rastreio</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Aqui é a Villa Veneza. Seu pedido já está em preparação e em breve você recebe o link de rastreamento. Fique à vontade para chamar aqui se precisar de algo. Mal podemos esperar você receber!</div>
+      </div>
+      <div class="cond-box">Condição: só dispara se o pedido ainda não teve rastreio gerado. Se já tiver código, pula para T+3d.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd1">T+3d</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">3 dias após compra</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Rastreamento + expectativa</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Seu pedido está a caminho. Rastreie aqui: [link de rastreio]<br><br>Qualquer coisa, é só chamar. A gente está aqui.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd2">T+2d entrega</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">2 dias após entrega confirmada</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Experiência pós-entrega + avaliação</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Chegou, [nome]? Conta pra gente como foi</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Ficou bem? A gente torce muito para que sim.<br><br>Se tiver algum problema — peça errada, tamanho diferente, qualquer coisa — é só responder aqui. A troca é simples e sem burocracia.<br><br>Se ficou ótimo, a gente adoraria saber. Deixa sua avaliação aqui: <em>[link de avaliação]</em><br><br>Villa Veneza</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd3">T+15d entrega</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">15 dias após entrega</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Recompra — sugestão de complemento</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Você já conhece o que chegou de novo?</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Desde que você fez sua última compra, a gente recebeu peças novas que combinam muito com o que você escolheu.<br><br><em>[Bloco dinâmico: recomendação baseada na categoria do último pedido]</em><br><br>Dá uma olhada — pode ser amor à primeira vista de novo.<br><em>[CTA] Ver as novidades</em></div>
+      </div>
+      <div class="cond-box">Condição: não dispara se cliente já realizou nova compra nos últimos 15 dias.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd3">T+30d entrega</div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">30 dias após entrega</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Convite para grupo VIP</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! A Villa Veneza tem um grupo exclusivo para clientes onde a gente compartilha novidades antes de todo mundo, looks, bastidores e às vezes umas surpresas. Quer participar? É só me falar "quero" que eu te adiciono.</div>
+      </div>
+      <div class="ok-box">Fim do fluxo pós-compra. Cliente entra na régua de relacionamento ativo (newsletter mensal + grupo VIP).</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-cart" class="tab">
+  <div class="flow-label">Fluxo 02 — Carrinho abandonado · objetivo: converter sessão em pedido</div>
+  <div class="info-box">Trigger de entrada: item adicionado ao carrinho + saída do site sem finalizar compra. Janela de espera: 1 hora antes de disparar primeira mensagem. Condição de saída: compra finalizada → sai do fluxo imediatamente.</div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd4">1h</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">1 hora após abandono</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Lembrete leve — sem pressão</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Você esqueceu algo aqui</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Percebemos que você deixou algo no carrinho. Às vezes a vida interrompe a gente na hora menos oportuna, né?<br><br><em>[Bloco dinâmico: imagem + nome + preço do(s) produto(s) no carrinho]</em><br><br>Ainda está disponível pra você. Quando quiser continuar, é só clicar aqui.<br><em>[CTA] Voltar ao meu carrinho</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd4">6h</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">6 horas após abandono</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Toque pessoal — WhatsApp</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Vi que você estava olhando [nome do produto] aqui na Villa Veneza. Ficou alguma dúvida? Posso ajudar a escolher o tamanho, tirar fotos de outros ângulos — é só falar. A peça ainda está disponível no seu carrinho.</div>
+      </div>
+      <div class="cond-box">Se o produto tiver variações (tamanho/cor), incluir: "Me fala qual tamanho você usa que eu confirmo se temos em estoque."</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd4">24h</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">24 horas após abandono</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Escassez real (se aplicável)</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Ainda está lá — mas o estoque é limitado</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Seu carrinho continua salvo. A gente queria avisar que [nome do produto] é uma das peças mais procuradas agora e o estoque está acabando.<br><br>Se você gostou, vale garantir antes que outra pessoa leve.<br><em>[CTA] Finalizar minha compra</em></div>
+      </div>
+      <div class="cond-box">Use este email APENAS se o produto tiver estoque genuinamente baixo (integração com Shoppub). Não use urgência falsa.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd5">48h</div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">48 horas após abandono</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Último contato — encerramento natural</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Última mensagem da gente sobre o carrinho, prometo. Se mudar de ideia ou quiser ajuda pra escolher outra peça, é só chamar. A Villa Veneza está aqui.</div>
+      </div>
+      <div class="ok-box">Fim do fluxo. Não disparar mais mensagens sobre este carrinho. Cliente entra na lista de "alto interesse" para próximas campanhas.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-boleto" class="tab">
+  <div class="flow-label">Fluxo 03 — Recuperação de boleto · objetivo: aprovação de pagamento</div>
+  <div class="alert-box">Contexto: aprovação média no Q1 foi 87,8% — 12,2% dos pedidos cancelados. Com ~1.035 pedidos/mês e ticket R$187, cada 1% de melhoria = +R$1.935/mês faturado. Meta: aprovação acima de 90%.</div>
+  <div class="info-box">Trigger de entrada: pedido gerado com boleto bancário + status "aguardando pagamento". Janela de espera: 30 minutos após geração do boleto.</div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd4">30min</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">30 min após geração do boleto</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Entrega do boleto + facilitação</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Seu boleto da Villa Veneza está pronto. Você pode pagar pelo app do seu banco ou usar o código de barras abaixo:<br><br><em>[código de barras / link do boleto]</em><br><br>Válido até [data de vencimento]. Qualquer dúvida é só chamar aqui!</div>
+      </div>
+      <div class="cond-box">Se a plataforma permitir, oferecer alternativa de pagamento: "Quer pagar no PIX e receber mais rápido? Posso gerar um QR Code pra você."</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd4">D+1</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">1 dia após geração (sem pagamento)</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Lembrete com link direto</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Seu boleto vence em breve — não perca seu pedido</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Seu pedido está esperando só pela confirmação do pagamento. O boleto vence em [data] e depois disso o pedido é cancelado automaticamente.<br><br><em>[Bloco dinâmico: resumo do pedido]</em><br><br>Pague agora e a gente começa a separar suas peças hoje.<br><em>[CTA] Pagar boleto agora</em><br><br>Prefere pagar de outra forma? É só responder esse email que a gente resolve rápido.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd5">D+2</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">2 dias após geração (sem pagamento)</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Último aviso + oferta de troca de método</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Seu boleto vence amanhã e aí o pedido cancela automaticamente. Se quiser que a gente segure as peças, é só pagar hoje pelo link: <em>[link]</em><br><br>Se ficou difícil no boleto, posso gerar um PIX agora mesmo — é instantâneo e o pedido continua. Me fala!</div>
+      </div>
+      <div class="ok-box">Se cliente responder querendo PIX: gerar novo link manualmente e confirmar no Martz. Conversão por PIX após boleto tem taxa alta — vale o esforço manual.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd5">Vencimento</div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">Dia do vencimento (sem pagamento)</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Aviso de cancelamento + reativação imediata</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Infelizmente seu boleto venceu hoje e o pedido será cancelado. Se ainda quiser os produtos, é só me falar — a gente recria o pedido rápido com PIX ou cartão. As peças ainda estão disponíveis por hoje.</div>
+      </div>
+      <div class="ok-box">Fim do fluxo de boleto. Se cliente responder positivamente, atendimento manual no Martz para recriar pedido.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-inativo" class="tab">
+  <div class="flow-label">Fluxo 04 — Reativação de inativos · objetivo: trazer clientes dormentes de volta</div>
+  <div class="info-box">Segmentos: Inativo 60d = sem compra há 60–90 dias. Inativo 90d = sem compra há 90–180 dias. Inativo 180d+ = sem compra há mais de 180 dias (risco de churn definitivo).</div>
+  <div class="cond-box">Trigger de entrada: última compra há 60 dias + sem abertura de email nos últimos 30 dias. Verificar no Edrone: segmento RFM com recência baixa.</div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd2">60d</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">60 dias sem compra</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Reconexão — "sentimos sua falta"</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto A (testar)</div>
+        <div class="msg-text">Faz um tempo que a gente não se vê, [nome]</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto B (testar)</div>
+        <div class="msg-text">Chegaram peças novas desde a sua última visita</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Tudo bem? Faz um tempo desde a sua última compra aqui e a gente ficou com saudade.<br><br>Desde então chegaram peças incríveis — coisas que a gente acha que vão combinar muito com o seu estilo.<br><br><em>[Bloco dinâmico: 3–4 produtos com base na categoria do último pedido]</em><br><br>Dá uma olhada quando tiver um minutinho?<br><em>[CTA] Ver novidades</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd2">67d</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">7 dias depois (sem reação)</span><span class="step-channel ch-wpp">Martz — WhatsApp</span></div>
+      <div class="step-title">Toque pessoal no WhatsApp</div>
+      <div class="msg-block">
+        <div class="msg-label">Mensagem WhatsApp</div>
+        <div class="msg-text">Oi, [nome]! Aqui é a Villa Veneza. Você foi uma das nossas clientes e a gente queria saber se está tudo bem e se tem algo que possa te ajudar. Tem peça nova chegando toda semana — se quiser que eu te avise quando chegar algo no seu estilo, é só me falar o que você gosta.</div>
+      </div>
+      <div class="cond-box">Condição: só dispara para clientes que tiveram ao menos 2 compras anteriores. Para quem comprou só 1 vez, pular direto para o email de 90 dias.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd3">90d</div><div class="step-connector"></div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">90 dias sem compra</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Oferta de reengajamento — valor, não desconto</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Um presente especial pra você voltar, [nome]</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! A gente preparou algo exclusivo para clientes que a gente não vê há um tempo.<br><br>Frete grátis na sua próxima compra, sem valor mínimo. É um presente nosso — porque a gente sente falta das clientes que já confiaram na Villa Veneza.<br><br>Válido até [data — 7 dias].<br><em>[CTA] Usar meu frete grátis</em></div>
+      </div>
+      <div class="info-box">Usar frete grátis como incentivo (não desconto no produto) porque preserva percepção de valor e tem custo controlado. Apenas para segmento de reativação, nunca público geral.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-line"><div class="step-dot sd5">180d</div></div>
+    <div class="step-body">
+      <div class="step-header"><span class="step-time">180 dias sem compra</span><span class="step-channel ch-email">Edrone — email</span></div>
+      <div class="step-title">Última tentativa — "ainda aqui?"</div>
+      <div class="msg-block">
+        <div class="msg-label">Assunto</div>
+        <div class="msg-text">Ainda quer receber novidades da Villa Veneza?</div>
+      </div>
+      <div class="msg-block">
+        <div class="msg-label">Corpo</div>
+        <div class="msg-text">Oi, [nome]! Você está na nossa lista há um tempo e a gente não quer te encher de email se você não quiser mais saber da Villa Veneza — tudo bem se for o caso.<br><br>Mas se ainda tiver interesse em ver nossas peças de vez em quando, é só clicar aqui que a gente fica feliz em continuar.<br><em>[CTA] Sim, quero continuar recebendo</em><br><br>Se não clicar, vamos te remover da lista com carinho. Sem ressentimentos.</div>
+      </div>
+      <div class="ok-box">Se não clicar em 7 dias: remover da lista ativa no Edrone. Manter em lista "inativo" para eventual reativação futura. Melhora taxa de entregabilidade da base geral.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-metricas" class="tab">
+  <div class="flow-label">Métricas de sucesso por fluxo</div>
+
+  <div class="metrics-card">
+    <div class="mc-title">Fluxo 1 — Pós-compra (Edrone + Martz)</div>
+    <div class="row-i"><span class="rk">Taxa de abertura de email</span><span class="rv"><span class="badge b-grn">meta: 35%+</span></span></div>
+    <div class="row-i"><span class="rk">CTR no email de recompra (T+15d)</span><span class="rv"><span class="badge b-amb">meta: 8%+</span></span></div>
+    <div class="row-i"><span class="rk">Taxa de recompra em 45 dias</span><span class="rv"><span class="badge b-grn">meta: 20%+ dos clientes do fluxo</span></span></div>
+    <div class="row-i"><span class="rk">% clientes que entram no grupo VIP</span><span class="rv"><span class="badge b-amb">meta: 15%+</span></span></div>
+  </div>
+
+  <div class="metrics-card">
+    <div class="mc-title">Fluxo 2 — Carrinho abandonado</div>
+    <div class="row-i"><span class="rk">Taxa de recuperação geral</span><span class="rv"><span class="badge b-grn">benchmark BR: 8–15% · meta: 10%</span></span></div>
+    <div class="row-i"><span class="rk">Taxa de recuperação email (1h)</span><span class="rv"><span class="badge b-amb">meta: 6%+</span></span></div>
+    <div class="row-i"><span class="rk">Taxa de recuperação WhatsApp (6h)</span><span class="rv"><span class="badge b-grn">meta: 12%+ (canal mais efetivo)</span></span></div>
+    <div class="row-i"><span class="rk">Receita recuperada/mês estimada</span><span class="rv"><span class="badge b-blu">R$ 8–14k (base: 30% dos pedidos abandonam)</span></span></div>
+  </div>
+
+  <div class="metrics-card">
+    <div class="mc-title">Fluxo 3 — Recuperação de boleto</div>
+    <div class="row-i"><span class="rk">Taxa de pagamento após sequência</span><span class="rv"><span class="badge b-grn">meta: 25–35% dos boletos gerados</span></span></div>
+    <div class="row-i"><span class="rk">Conversão de boleto para PIX</span><span class="rv"><span class="badge b-amb">meta: 10% dos contatos no Martz</span></span></div>
+    <div class="row-i"><span class="rk">Impacto na aprovação geral</span><span class="rv"><span class="badge b-grn">meta: 87,8% → 90%+</span></span></div>
+    <div class="row-i"><span class="rk">Receita adicional faturada/mês</span><span class="rv"><span class="badge b-blu">+R$ 3–5k estimado</span></span></div>
+  </div>
+
+  <div class="metrics-card">
+    <div class="mc-title">Fluxo 4 — Reativação de inativos</div>
+    <div class="row-i"><span class="rk">Taxa de reativação (60–90d)</span><span class="rv"><span class="badge b-grn">benchmark: 5–10% · meta: 8%</span></span></div>
+    <div class="row-i"><span class="rk">Taxa de clique no frete grátis (90d)</span><span class="rv"><span class="badge b-amb">meta: 15%+ de abertura</span></span></div>
+    <div class="row-i"><span class="rk">% que confirma permanência na lista (180d)</span><span class="rv"><span class="badge b-amb">meta: 20%+</span></span></div>
+    <div class="row-i"><span class="rk">Pedidos reativados/mês estimados</span><span class="rv"><span class="badge b-blu">+50–80 pedidos · ~R$ 10–15k</span></span></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="flow-label">Próximos passos</div>
+  <button class="action-btn" onclick="sendPrompt('Como configurar o fluxo de carrinho abandonado no Edrone para Villa Veneza? Preciso saber: qual automação usar, como configurar o trigger de saída de carrinho, como integrar com a Shoppub e como conectar com o Martz para o disparo de WhatsApp.')">Como configurar carrinho abandonado no Edrone ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Crie o plano de segmentação RFM para a base de 3.000 clientes da Villa Veneza no Edrone. Quais segmentos criar, quais critérios usar (recência, frequência, valor), e como priorizar as ações de CRM para cada grupo.')">Segmentação RFM da base no Edrone ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Monte o plano completo de ativação do grupo VIP WhatsApp da Villa Veneza. Como estruturar o grupo, qual régua de conteúdo usar (frequência, tipos de mensagem, tom), como recrutar os primeiros membros e como medir o impacto em recompra.')">Plano de ativação grupo VIP WhatsApp ↗</button>
+</div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('tab-' + id).classList.add('on');
+  event.target.classList.add('on');
+}
+</script>
